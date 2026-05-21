@@ -119,15 +119,8 @@ export const About = () => {
               </p>
               <p>Swarrnim Startup and Innovations University</p>
               <p className="text-sm text-highlight">
-                bachelor Semester 6 (Final Year)
+                Recently Completed Diploma in Computer Engineering
               </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-card border border-border">
-              <p className="font-medium text-foreground">
-                Front-End Developer Course
-              </p>
-              <p>Red & White Multimedia Education</p>
             </div>
 
             <div className="p-4 rounded-xl bg-card border border-border">
