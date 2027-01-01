@@ -150,7 +150,7 @@ export const Contact = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-background"
+      className="py-24 md:py-32 bg-site-surface"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         {/* Heading */}
@@ -160,10 +160,10 @@ export const Contact = () => {
           </span>
           <h2
             data-contact="reveal"
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.08] text-foreground"
+            className="font-display text-4xl sm:text-5xl md:text-[3.5rem] font-normal tracking-[-0.015em] leading-[1.04] text-foreground"
           >
             Let&apos;s build something{" "}
-            <span className="font-serif italic font-normal text-accent">
+            <span className="font-display italic text-accent">
               meaningful together.
             </span>
           </h2>
@@ -186,7 +186,7 @@ export const Contact = () => {
           >
             <div className="space-y-8">
               <div>
-                <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
+                <h3 className="font-display text-2xl sm:text-[1.75rem] tracking-tight text-foreground">
                   Direct Contact
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
@@ -220,7 +220,7 @@ export const Contact = () => {
                         <item.icon className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[11px] font-display uppercase tracking-[0.18em] text-muted-foreground">
+                        <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
                           {item.label}
                         </p>
                         <p className="text-sm font-medium text-foreground truncate">
@@ -247,7 +247,7 @@ export const Contact = () => {
 
             {/* Social Profiles */}
             <div className="space-y-3">
-              <p className="text-[11px] font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
                 Profiles
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -257,9 +257,9 @@ export const Contact = () => {
                     href={profile.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between px-4 py-3 border border-border bg-background hover:border-accent hover:text-accent transition-colors group"
+                    className="flex items-center justify-between px-4 py-3 border border-border bg-site-surface hover:border-accent hover:text-accent transition-colors group"
                   >
-                    <span className="inline-flex items-center gap-2.5 text-sm font-display font-semibold">
+                    <span className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.12em]">
                       <profile.icon className="w-4 h-4" strokeWidth={1.75} />
                       {profile.label}
                     </span>
@@ -274,8 +274,8 @@ export const Contact = () => {
           </div>
 
           {/* Right Column — Contact Form */}
-          <div data-contact="reveal" className="lg:col-span-7 p-8 md:p-10 bg-background">
-            <h3 className="font-display text-lg font-bold tracking-tight text-foreground mb-6">
+          <div data-contact="reveal" className="lg:col-span-7 p-8 md:p-10 bg-site-surface">
+            <h3 className="font-display text-2xl sm:text-[1.75rem] tracking-tight text-foreground mb-6">
               Send a Message
             </h3>
 
@@ -284,7 +284,7 @@ export const Contact = () => {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[11px] font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2"
+                    className="block text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground mb-2"
                   >
                     Name
                   </label>
@@ -304,7 +304,7 @@ export const Contact = () => {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[11px] font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2"
+                    className="block text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground mb-2"
                   >
                     Email
                   </label>
@@ -325,7 +325,7 @@ export const Contact = () => {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[11px] font-display font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-2"
+                  className="block text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground mb-2"
                 >
                   Message
                 </label>

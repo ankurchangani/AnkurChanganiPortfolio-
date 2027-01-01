@@ -111,7 +111,7 @@ export const About = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-cream/60 dark:bg-card/40 border-b border-border"
+      className="py-24 md:py-32 bg-site-surface border-b border-border"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -123,10 +123,10 @@ export const About = () => {
 
             <h2
               data-about="reveal"
-              className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.08] text-foreground"
+              className="font-display text-4xl sm:text-5xl md:text-[3.5rem] font-normal tracking-[-0.015em] leading-[1.04] text-foreground"
             >
               Building thoughtful interfaces{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display italic text-accent">
                 with modern web tech.
               </span>
             </h2>
@@ -175,12 +175,12 @@ export const About = () => {
               <article
                 key={item.index}
                 data-about="card"
-                className="p-7 md:p-8 bg-background border-r border-b border-border hover:bg-card transition-colors duration-250 group"
+                className="p-7 md:p-8 bg-site-surface border-r border-b border-border hover:bg-card transition-colors duration-250 group"
               >
-                <span className="font-display text-xs font-semibold tracking-[0.2em] text-accent">
+                <span className="font-mono text-xs tracking-[0.16em] text-accent">
                   {item.index}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                <h3 className="mt-4 font-display text-2xl tracking-tight text-foreground group-hover:text-accent transition-colors">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
@@ -215,7 +215,7 @@ export const About = () => {
                 <span className="editorial-kicker">Background</span>
                 <h3
                   id="education-modal-title"
-                  className="mt-2 font-display text-2xl font-bold text-foreground"
+                  className="mt-2 font-display text-3xl text-foreground"
                 >
                   Education
                 </h3>
@@ -233,19 +233,19 @@ export const About = () => {
 
             <div className="divide-y divide-border mt-2">
               <div className="py-5">
-                <p className="font-display text-base font-bold text-foreground">
+                <p className="font-display text-xl text-foreground">
                   Diploma in Computer Engineering
                 </p>
                 <p className="text-sm text-accent mt-1">
                   Swarrnim Startup and Innovations University
                 </p>
-                <p className="mt-2 inline-block px-2.5 py-1 border border-border bg-secondary text-[11px] font-display uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="mt-2 inline-block px-2.5 py-1 border border-border bg-secondary text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground">
                   Recently Completed
                 </p>
               </div>
 
               <div className="py-5">
-                <p className="font-display text-base font-bold text-foreground">
+                <p className="font-display text-xl text-foreground">
                   10th SSC — Passed
                 </p>
                 <p className="text-sm text-accent mt-1">Ramdev Vidyabhavan</p>

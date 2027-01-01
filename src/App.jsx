@@ -22,7 +22,7 @@ function App() {
   return (
     <ThemeProvider>
       <Preloader />
-      <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+      <div className="min-h-screen overflow-x-clip bg-site-surface text-foreground">
         <Navbar />
         <main>
           <Hero />

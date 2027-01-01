@@ -82,7 +82,7 @@ export const Hero = () => {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[100svh] pt-28 pb-16 md:pt-36 md:pb-24 flex flex-col justify-center bg-background border-b border-border overflow-x-clip"
+      className="relative min-h-[100svh] pt-28 pb-16 md:pt-36 md:pb-24 flex flex-col justify-center bg-site-surface border-b border-border overflow-x-clip"
     >
       <div className="max-w-7xl w-full mx-auto px-6 md:px-10">
         {/* Asymmetric Editorial Two-Column Grid */}
@@ -94,7 +94,7 @@ export const Hero = () => {
               data-hero="meta"
               className="flex flex-wrap items-center gap-x-5 gap-y-2"
             >
-              <span className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-display font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-muted-foreground">
+              <span className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] sm:tracking-[0.16em] text-muted-foreground">
                 <span
                   className="w-2 h-2 bg-accent inline-block flex-shrink-0"
                   aria-hidden="true"
@@ -105,13 +105,16 @@ export const Hero = () => {
 
             {/* Name & Title */}
             <div className="space-y-4">
-              <h1 className="font-display font-bold uppercase tracking-[-0.03em] text-foreground leading-[0.95] text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem]">
-                <span className="block overflow-hidden">
+              <h1
+                style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+                className="font-medium tracking-[-0.02em] text-foreground leading-[1.02] text-6xl sm:text-7xl md:text-8xl xl:text-[6.25rem]"
+              >
+                <span className="block overflow-hidden pb-1">
                   <span data-hero="title-line" className="block will-change-transform">
                     Ankur
                   </span>
                 </span>
-                <span className="block overflow-hidden">
+                <span className="block overflow-hidden pb-3 -mb-3">
                   <span
                     data-hero="title-line"
                     className="block will-change-transform"
@@ -123,7 +126,7 @@ export const Hero = () => {
 
               <p
                 data-hero="role"
-                className="flex items-center gap-4 pt-1 text-lg sm:text-xl md:text-2xl font-serif italic text-accent"
+                className="flex items-center gap-4 pt-1 text-2xl sm:text-3xl font-display italic text-accent"
               >
                 <span
                   className="inline-block w-10 h-[1px] bg-accent flex-shrink-0"
@@ -176,7 +179,7 @@ export const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Ankur Changani on LinkedIn"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-border text-xs font-display font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent hover:border-accent transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-border text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground hover:text-accent hover:border-accent transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>LinkedIn</span>
@@ -187,7 +190,7 @@ export const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Ankur Changani on GitHub"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-border text-xs font-display font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent hover:border-accent transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-border text-[11px] font-mono uppercase tracking-[0.12em] text-muted-foreground hover:text-accent hover:border-accent transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>GitHub</span>
@@ -196,7 +199,7 @@ export const Hero = () => {
 
               <p
                 data-hero="socials"
-                className="text-[11px] font-display uppercase tracking-[0.14em] text-muted-foreground flex flex-wrap gap-x-2 gap-y-1 sm:justify-end"
+                className="text-[11px] font-mono uppercase tracking-[0.1em] text-muted-foreground flex flex-wrap gap-x-2 gap-y-1 sm:justify-end"
               >
                 {specializations.map((spec, idx) => (
                   <span key={spec} className="whitespace-nowrap">
@@ -234,9 +237,9 @@ export const Hero = () => {
                 </div>
 
                 {/* Minimal Editorial Caption Bar */}
-                <div className="pt-3 pb-1 px-1 flex items-center justify-between text-[11px] font-display uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="pt-3 pb-1 px-1 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-muted-foreground">
                   <span>Surat, India</span>
-                  <span className="text-accent font-semibold">Portfolio</span>
+                  <span className="text-accent">Portfolio</span>
                 </div>
 
                 <div

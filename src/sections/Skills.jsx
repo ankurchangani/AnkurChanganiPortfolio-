@@ -109,7 +109,7 @@ export const Skills = () => {
     <section
       id="skills"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-background border-b border-border"
+      className="py-24 md:py-32 bg-site-surface border-b border-border"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         {/* Section Heading */}
@@ -120,10 +120,10 @@ export const Skills = () => {
             </span>
             <h2
               data-skills="header"
-              className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.08] text-foreground"
+              className="font-display text-4xl sm:text-5xl md:text-[3.5rem] font-normal tracking-[-0.015em] leading-[1.04] text-foreground"
             >
               Core technologies{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display italic text-accent">
                 &amp; workflow tools.
               </span>
             </h2>
@@ -147,7 +147,7 @@ export const Skills = () => {
             <div
               key={category.index}
               data-skills="group"
-              className="p-8 md:p-10 bg-background border-r border-b border-border hover:bg-card transition-colors duration-250 flex flex-col justify-between"
+              className="p-8 md:p-10 bg-site-surface border-r border-b border-border hover:bg-card transition-colors duration-250 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between pb-6 mb-6 border-b border-border">
@@ -155,12 +155,12 @@ export const Skills = () => {
                     <span className="inline-flex items-center justify-center w-9 h-9 border border-border bg-secondary text-accent">
                       <category.icon className="w-4 h-4" strokeWidth={1.75} />
                     </span>
-                    <h3 className="font-display text-xl font-bold tracking-tight text-foreground">
+                    <h3 className="font-display text-2xl sm:text-[1.75rem] tracking-tight text-foreground">
                       {category.title}
                     </h3>
                   </div>
 
-                  <span className="font-display text-xs font-semibold tracking-[0.2em] text-muted-foreground">
+                  <span className="font-mono text-xs tracking-[0.16em] text-muted-foreground">
                     {category.index}
                   </span>
                 </div>

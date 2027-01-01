@@ -3,49 +3,68 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --bg: #f1eee8;
+  --surface: #faf8f4;
+  --ink: #030303;
+  --blue: #d95d2b;
+  --line: #0303031f;
+  --gutter: clamp(24px, 5vw, 88px);
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, ui-monospace, monospace;
+
   --radius: 0px;
-  --background: oklch(96.2% .006 84);
-  --foreground: oklch(20.8% .005 60);
-  --cream: oklch(97.5% .004 90);
-  --card: oklch(97.5% .004 90);
-  --card-foreground: oklch(20.8% .005 60);
-  --popover: oklch(97.5% .004 90);
-  --popover-foreground: oklch(20.8% .005 60);
-  --primary: oklch(20.8% .005 60);
-  --primary-foreground: oklch(96.2% .006 84);
-  --secondary: oklch(94% .006 84);
-  --secondary-foreground: oklch(20.8% .005 60);
-  --muted: oklch(94% .006 84);
-  --muted-foreground: oklch(51.2% .008 78);
-  --accent: oklch(56.4% .156 37);
-  --accent-foreground: oklch(97.5% .004 90);
-  --destructive: oklch(52% .18 25);
-  --border: oklch(86.8% .008 84);
-  --input: oklch(86.8% .008 84);
-  --ring: oklch(56.4% .156 37);
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --cream: var(--surface);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--bg);
+  --secondary: #e7e3db;
+  --secondary-foreground: var(--ink);
+  --muted: #e7e3db;
+  --muted-foreground: #5c5a55;
+  --accent: var(--blue);
+  --accent-foreground: #f1eee8;
+  --destructive: #c43b2c;
+  --border: var(--line);
+  --input: #03030326;
+  --ring: var(--blue);
 }
 
 .dark {
+  --bg: oklch(20.8% .005 60);
+  --surface: oklch(24.5% .005 60);
+  --ink: #f1eee8;
+  --blue: #ff8c59;
+  --line: #ccdcf524;
+  --gutter: clamp(24px, 5vw, 88px);
+
   --radius: 0px;
-  --background: oklch(20.8% .005 60);
-  --foreground: oklch(96.2% .006 84);
-  --cream: oklch(24.5% .005 60);
-  --card: oklch(24.5% .005 60);
-  --card-foreground: oklch(96.2% .006 84);
-  --popover: oklch(24.5% .005 60);
-  --popover-foreground: oklch(96.2% .006 84);
-  --primary: oklch(96.2% .006 84);
-  --primary-foreground: oklch(20.8% .005 60);
-  --secondary: oklch(28% .005 60);
-  --secondary-foreground: oklch(96.2% .006 84);
-  --muted: oklch(28% .005 60);
-  --muted-foreground: oklch(72% .008 78);
-  --accent: oklch(62% .15 37);
-  --accent-foreground: oklch(20.8% .005 60);
-  --destructive: oklch(62% .16 25);
-  --border: oklch(100% 0 0 / .12);
-  --input: oklch(100% 0 0 / .12);
-  --ring: oklch(62% .15 37);
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --cream: var(--surface);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--bg);
+  --secondary: oklch(27% .005 60);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(27% .005 60);
+  --muted-foreground: #aaa9a4;
+  --accent: var(--blue);
+  --accent-foreground: var(--bg);
+  --destructive: #e06c5c;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--blue);
 }
 
 @theme {
@@ -77,6 +96,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans);
+
   --radius: 0px;
   --radius-none: 0px;
   --radius-sm: 0px;
@@ -100,9 +124,9 @@
   }
 
   body {
-    background-color: var(--background);
+    background-color: color-mix(in oklab, var(--color-card) 40%, transparent);
     color: var(--foreground);
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -125,23 +149,33 @@
   }
 
   .font-serif {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--font-serif);
+    font-weight: 400;
   }
 
   .font-display {
-    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
   }
 }
 
 @layer components {
+  .bg-site-surface {
+    background-color: color-mix(in oklab, var(--color-card) 40%, transparent);
+  }
+
   .editorial-kicker {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    font-family: "Space Grotesk", system-ui, sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
   }
@@ -163,9 +197,9 @@
     background-color: var(--primary);
     color: var(--primary-foreground);
     border: 1px solid var(--primary);
-    font-family: "Space Grotesk", system-ui, sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     transition: background-color 0.25s ease, border-color 0.25s ease,
@@ -192,9 +226,9 @@
     background-color: transparent;
     color: var(--foreground);
     border: 1px solid var(--border);
-    font-family: "Space Grotesk", system-ui, sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     transition: background-color 0.25s ease, border-color 0.25s ease,
@@ -219,8 +253,9 @@
     background-color: var(--secondary);
     color: var(--foreground);
     border: 1px solid var(--border);
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
     letter-spacing: 0.02em;
     transition: border-color 0.2s ease, color 0.2s ease,
       background-color 0.2s ease, transform 0.2s ease;

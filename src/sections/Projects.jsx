@@ -121,7 +121,7 @@ export const Projects = () => {
     <section
       id="projects"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-cream/60 dark:bg-card/40 border-b border-border"
+      className="py-24 md:py-32 bg-site-surface border-b border-border"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         {/* Section Heading */}
@@ -132,10 +132,10 @@ export const Projects = () => {
             </span>
             <h2
               data-projects="header"
-              className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.08] text-foreground"
+              className="font-display text-4xl sm:text-5xl md:text-[3.5rem] font-normal tracking-[-0.015em] leading-[1.04] text-foreground"
             >
               Three builds across{" "}
-              <span className="font-serif italic font-normal text-accent">
+              <span className="font-display italic text-accent">
                 healthcare, finance &amp; motion.
               </span>
             </h2>
@@ -159,7 +159,7 @@ export const Projects = () => {
             <article
               key={project.name}
               data-project-card
-              className="relative p-8 md:p-9 bg-background border-r border-b border-border hover:bg-card transition-colors duration-250 flex flex-col justify-between gap-8 group"
+              className="relative p-8 md:p-9 bg-site-surface border-r border-b border-border hover:bg-card transition-colors duration-250 flex flex-col justify-between gap-8 group"
             >
               {/* Subtle top terracotta accent bar on hover */}
               <span
@@ -171,17 +171,17 @@ export const Projects = () => {
                 {/* Index & Category */}
                 <div className="flex items-start justify-between gap-4 pb-5 border-b border-border">
                   <div className="space-y-1">
-                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-accent block">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent block">
                       {project.category}
                     </span>
-                    <span className="text-xs font-display tracking-[0.14em] text-muted-foreground block">
+                    <span className="text-[11px] font-mono tracking-[0.1em] text-muted-foreground block">
                       Project {project.index} / 03
                     </span>
                   </div>
 
                   <span
                     aria-hidden="true"
-                    className="font-display text-3xl font-bold leading-none text-border group-hover:text-accent/70 transition-colors"
+                    className="font-mono text-2xl leading-none text-muted-foreground/40 group-hover:text-accent/80 transition-colors"
                   >
                     {project.index}
                   </span>
@@ -189,10 +189,10 @@ export const Projects = () => {
 
                 {/* Title & Subtitle */}
                 <div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                  <h3 className="font-display text-3xl sm:text-4xl tracking-tight text-foreground group-hover:text-accent transition-colors">
                     {project.name}
                   </h3>
-                  <p className="mt-1.5 font-serif italic text-base text-muted-foreground">
+                  <p className="mt-1.5 font-display italic text-lg text-muted-foreground">
                     {project.subtitle}
                   </p>
                 </div>

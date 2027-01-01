@@ -206,18 +206,18 @@ export const Navbar = () => {
         {/* Brand Monogram / Name */}
         <a
           href="#home"
-          className="relative flex items-center h-9 font-display font-bold tracking-tight text-foreground hover:text-accent transition-colors select-none"
+          className="relative flex items-center h-9 font-display tracking-tight text-foreground hover:text-accent transition-colors select-none"
           aria-label="Ankur Changani Home"
         >
           <span
             ref={shortBrandRef}
-            className="text-xl tracking-[0.06em] uppercase whitespace-nowrap"
+            className="text-2xl tracking-[0.04em] whitespace-nowrap"
           >
             AC<span className="text-accent">.</span>
           </span>
           <span
             ref={fullBrandRef}
-            className="absolute left-0 text-lg tracking-tight whitespace-nowrap opacity-0 pointer-events-none"
+            className="absolute left-0 text-2xl tracking-tight whitespace-nowrap opacity-0 pointer-events-none"
           >
             Ankur Changani<span className="text-accent">.</span>
           </span>
@@ -231,7 +231,7 @@ export const Navbar = () => {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`relative py-2 text-xs font-display font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
+                  className={`relative py-2 text-[11px] font-mono uppercase tracking-[0.14em] transition-colors duration-200 ${
                     isActive
                       ? "text-accent"
                       : "text-muted-foreground hover:text-foreground"
@@ -254,7 +254,7 @@ export const Navbar = () => {
           <ThemeToggle />
           <a
             href="#contact"
-            className="px-4 py-2.5 border border-foreground bg-foreground text-background hover:bg-accent hover:border-accent hover:text-accent-foreground font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-200"
+            className="px-4 py-2.5 border border-foreground bg-foreground text-background hover:bg-accent hover:border-accent hover:text-accent-foreground font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200"
           >
             Contact
           </a>
@@ -291,7 +291,7 @@ export const Navbar = () => {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between py-4 border-b border-border text-sm font-display font-semibold uppercase tracking-[0.16em] text-foreground hover:text-accent transition-colors"
+                className="flex items-center justify-between py-4 border-b border-border text-xs font-mono uppercase tracking-[0.14em] text-foreground hover:text-accent transition-colors"
               >
                 <span>{link.label}</span>
                 <span className="text-xs text-muted-foreground">
