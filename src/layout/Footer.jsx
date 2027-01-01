@@ -1,50 +1,38 @@
-import { Github, Linkedin, Twitter, Heart } from "lucide-react";
+import React from "react";
+import { Github, Linkedin, ArrowUpRight } from "lucide-react";
 
 const socialLinks = [
-  { icon: Github, href: "https://github.com/ankurchangani", label: "GitHub" },
-
   {
     icon: Linkedin,
     href: "https://www.linkedin.com/in/ankur-changani-3aaa38388/",
     label: "LinkedIn",
   },
-];
-
-const footerLinks = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
+  {
+    icon: Github,
+    href: "https://github.com/ankurchangani",
+    label: "GitHub",
+  },
 ];
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-12 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          {/* Logo & Copyright */}
-          <div className="text-center md:text-left">
-            <a href="#" className="text-xl font-bold tracking-tight">
-              AC<span className="text-primary">.</span>
+    <footer className="border-t border-border bg-background">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 py-10">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          {/* Identity */}
+          <div className="space-y-1">
+            <a
+              href="#home"
+              className="font-display text-lg font-bold tracking-tight text-foreground hover:text-accent transition-colors"
+            >
+              Ankur Changani<span className="text-accent">.</span>
             </a>
-            <p className="text-sm text-muted-foreground mt-2">
-              © {currentYear} Ankur Changani. All rights reserved.
+            <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              Front-End Developer
             </p>
           </div>
-
-          {/* Links */}
-          <nav className="flex flex-wrap justify-center gap-6">
-            {footerLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
 
           {/* Social Links */}
           <div className="flex items-center gap-4">
@@ -55,12 +43,18 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-border text-xs font-display font-semibold uppercase tracking-[0.12em] text-muted-foreground hover:text-accent hover:border-accent transition-colors"
               >
-                <social.icon className="w-5 h-5" />
+                <social.icon className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span>{social.label}</span>
+                <ArrowUpRight className="w-3 h-3" strokeWidth={1.75} />
               </a>
             ))}
           </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-border text-center text-xs text-muted-foreground">
+          <p>© {currentYear} Ankur Changani. All rights reserved.</p>
         </div>
       </div>
     </footer>

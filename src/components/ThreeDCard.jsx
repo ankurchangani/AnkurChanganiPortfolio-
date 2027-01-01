@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion as Motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 /**
  * ThreeDCard Component
@@ -23,29 +23,51 @@ export const ThreeDCard = ({ children, className = "", tiltMax = 12 }) => {
     { stiffness: 220, damping: 25 }
   );
 
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    
-    // Normalized position from 0 to 1
-    const mouseX = (e.clientX - rect.left) / width;
-    const mouseY = (e.clientY - rect.top) / height;
+  const rectRef = useRef(null);
+  const rafRef = useRef(null);
 
-    x.set(mouseX);
-    y.set(mouseY);
+  const handleMouseEnter = () => {
+    if (cardRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  };
+
+  const handleMouseMove = (e) => {
+    if (!rectRef.current) {
+      if (!cardRef.current) return;
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+    }
+
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = rectRef.current;
+      if (!rect || rect.width === 0 || rect.height === 0) return;
+      const mouseX = (clientX - rect.left) / rect.width;
+      const mouseY = (clientY - rect.top) / rect.height;
+      x.set(mouseX);
+      y.set(mouseY);
+    });
   };
 
   const handleMouseLeave = () => {
+    rectRef.current = null;
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+    }
     x.set(0.5);
     y.set(0.5);
   };
 
   return (
     <div className="perspective-1000 w-full h-full">
-      <motion.div
+      <Motion.div
         ref={cardRef}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
@@ -56,7 +78,7 @@ export const ThreeDCard = ({ children, className = "", tiltMax = 12 }) => {
         className={`w-full h-full preserve-3d transition-shadow duration-300 ${className}`}
       >
         {children}
-      </motion.div>
+      </Motion.div>
     </div>
   );
 };

@@ -1,12 +1,9 @@
-import React, { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import React, { useRef } from "react";
+import { motion as Motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 /**
  * Interactive Action Button with Magnetic and Spotlight Glow effects.
- * Replaces the 3D-raised depress layout with a modern hover-focused design:
- * 1. Magnetic Pull: Moves toward the mouse cursor using spring physics.
- * 2. Spotlight Glow: A radial highlight overlay follows the exact pointer path.
- * 3. Glow Shadows: Custom colored glow reflections on hover.
+ * Adapts seamlessly to Light and Dark themes with the requested color palette.
  */
 export const ThreeDButton = ({
   children,
@@ -19,7 +16,6 @@ export const ThreeDButton = ({
   ...props
 }) => {
   const buttonRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
 
   // Magnetic displacement spring physics variables
   const x = useSpring(0, { stiffness: 180, damping: 15 });
@@ -29,41 +25,66 @@ export const ThreeDButton = ({
   const glowX = useMotionValue(0);
   const glowY = useMotionValue(0);
 
-  const handleMouseMove = (e) => {
-    if (!buttonRef.current) return;
-    const rect = buttonRef.current.getBoundingClientRect();
-    
-    // Calculate magnetic pull offset (moves button up to 8px towards pointer)
-    const pullX = (e.clientX - rect.left - rect.width / 2) * 0.2;
-    const pullY = (e.clientY - rect.top - rect.height / 2) * 0.2;
-    x.set(pullX);
-    y.set(pullY);
-
-    // Inner glow coords
-    glowX.set(e.clientX - rect.left);
-    glowY.set(e.clientY - rect.top);
-  };
+  const rectRef = useRef(null);
+  const rafRef = useRef(null);
 
   const handleMouseEnter = () => {
-    setIsHovered(true);
+    if (buttonRef.current) {
+      rectRef.current = buttonRef.current.getBoundingClientRect();
+    }
+  };
+
+  const handleMouseMove = (e) => {
+    if (!rectRef.current) {
+      if (!buttonRef.current) return;
+      rectRef.current = buttonRef.current.getBoundingClientRect();
+    }
+
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+    }
+
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = rectRef.current;
+      if (!rect || rect.width === 0 || rect.height === 0) return;
+
+      // Calculate magnetic pull offset (moves button up to 8px towards pointer)
+      const pullX = (clientX - rect.left - rect.width / 2) * 0.2;
+      const pullY = (clientY - rect.top - rect.height / 2) * 0.2;
+      x.set(pullX);
+      y.set(pullY);
+
+      // Inner glow coords
+      glowX.set(clientX - rect.left);
+      glowY.set(clientY - rect.top);
+    });
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
+    rectRef.current = null;
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+    }
     x.set(0);
     y.set(0);
   };
 
   const bgColors = {
-    primary: "bg-[#141a1f] border-[#20b2a6]/40 text-white hover:border-[#20b2a6]",
-    secondary: "bg-[#1f2830] border-[#242b32] text-[#20b2a6] hover:text-[#28d1c3] hover:border-[#20b2a6]/40",
-    highlight: "bg-[#141a1f] border-[#f5a623]/40 text-[#f5a623] hover:border-[#f5a623]",
+    primary:
+      "bg-primary text-primary-foreground border-primary/40 hover:border-primary font-medium hover:brightness-105",
+    secondary:
+      "bg-secondary/70 hover:bg-secondary text-foreground border-border hover:border-primary/50 hover:text-primary",
+    highlight:
+      "bg-accent text-accent-foreground border-accent/40 hover:border-accent font-medium hover:brightness-105",
   };
 
   const glowShadows = {
-    primary: "hover:shadow-[0_0_25px_rgba(32,178,166,0.45)]",
-    secondary: "hover:shadow-[0_0_20px_rgba(32,178,166,0.2)]",
-    highlight: "hover:shadow-[0_0_25px_rgba(245,166,35,0.4)]",
+    primary: "hover:shadow-[0_0_25px_var(--glow-shadow)]",
+    secondary: "hover:shadow-[0_0_20px_var(--glow-shadow)]",
+    highlight: "hover:shadow-[0_0_25px_var(--glow-shadow)]",
   };
 
   const sizeClasses = {
@@ -72,10 +93,8 @@ export const ThreeDButton = ({
     lg: "px-8 py-3.5 text-lg font-bold rounded-2xl",
   };
 
-  const targetColor = variant === "highlight" ? "#f5a623" : "#20b2a6";
-
   return (
-    <motion.button
+    <Motion.button
       ref={buttonRef}
       type={type}
       onClick={onClick}
@@ -89,13 +108,13 @@ export const ThreeDButton = ({
       {...props}
     >
       {/* spotlight follow-mouse layer */}
-      <motion.div
+      <Motion.div
         className="absolute -inset-px pointer-events-none rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
           background: useTransform(
             [glowX, glowY],
             ([gx, gy]) =>
-              `radial-gradient(110px circle at ${gx}px ${gy}px, ${targetColor}28, transparent 100%)`
+              `radial-gradient(110px circle at ${gx}px ${gy}px, color-mix(in srgb, var(--primary) 22%, transparent), transparent 100%)`
           ),
         }}
       />
@@ -104,6 +123,6 @@ export const ThreeDButton = ({
       <span className="relative z-10 flex items-center justify-center gap-2 group-hover:scale-[1.02] transition-transform duration-300">
         {children}
       </span>
-    </motion.button>
+    </Motion.button>
   );
 };

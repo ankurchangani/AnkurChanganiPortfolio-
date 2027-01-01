@@ -1,231 +1,253 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ThreeDButton } from "@/components/ThreeDButton";
-import { ThreeDCard } from "@/components/ThreeDCard";
-import {
-  ArrowRight,
-  ChevronDown,
-  Github,
-  Linkedin,
-  Download,
-} from "lucide-react";
+import { ArrowDownRight, Download, Github, Linkedin } from "lucide-react";
 
-const skills = [
-  "Html",
-  "Css",
-  "Bootstrap",
-  "Tailwind Css",
-  "Javascript (ES6+)",
-  "React js",
-  "Next js",
+const RESUME_URL =
+  "https://drive.google.com/drive/folders/1PBDGA0lgc-r1K-icuj9V9YCzjrwMcO-U";
+
+const specializations = [
+  "React.js",
+  "Next.js",
+  "TypeScript",
+  "AI Automation",
+  "Voice Agents",
 ];
 
 export const Hero = () => {
-  const containerRef = useRef(null);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate badge, headings, text, buttons, social icons sequentially
-      gsap.fromTo(
-        ".hero-fade-up",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-        }
-      );
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-      // Scale up the profile card slightly
-      gsap.fromTo(
-        ".hero-profile-card",
-        { opacity: 0, scale: 0.9, y: 20 },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 1,
-          ease: "power3.out",
-          delay: 0.3,
-        }
-      );
-    }, containerRef);
+    if (prefersReduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.fromTo(
+        "[data-hero='meta']",
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, delay: 0.25 }
+      )
+        .fromTo(
+          "[data-hero='title-line']",
+          { y: 42, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, stagger: 0.08 },
+          "-=0.35"
+        )
+        .fromTo(
+          "[data-hero='role']",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55 },
+          "-=0.45"
+        )
+        .fromTo(
+          "[data-hero='intro']",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6 },
+          "-=0.4"
+        )
+        .fromTo(
+          "[data-hero='actions']",
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55 },
+          "-=0.35"
+        )
+        .fromTo(
+          "[data-hero='socials']",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, stagger: 0.06 },
+          "-=0.3"
+        )
+        .fromTo(
+          "[data-hero='portrait']",
+          { opacity: 0, scale: 1.04, y: 20 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "power2.out" },
+          0.3
+        )
+        .fromTo(
+          "[data-hero='frame-rule']",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.7, ease: "power3.out" },
+          "-=0.5"
+        );
+    }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
     <section
-      ref={containerRef}
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#0f1418] pt-28 pb-16"
+      id="home"
+      ref={sectionRef}
+      className="relative min-h-[100svh] pt-28 pb-16 md:pt-36 md:pb-24 flex flex-col justify-center bg-background border-b border-border overflow-x-clip"
     >
-      {/* Background Cover Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/hero-bg.jpg"
-          alt="Hero background"
-          className="w-full h-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f1418]/50 via-[#0f1418]/90 to-[#0f1418]" />
-      </div>
-
-      {/* Floating Animated Green Dots (Particle effect) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        {[...Array(25)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1.5 h-1.5 rounded-full opacity-50"
-            style={{
-              backgroundColor: "#20B2A6",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `slow-drift ${
-                12 + Math.random() * 15
-              }s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 4}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Content Grid */}
-      <div className="container mx-auto px-6 relative z-10 w-full">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column - Text Details */}
-          <div className="lg:col-span-7 space-y-8 text-left">
-            <div className="hero-fade-up">
-              <span className="inline-flex items-center gap-2 px-4.5 py-2 rounded-full glass border border-border/40 text-sm text-[#20b2a6]">
-                <span className="w-2 h-2 bg-[#20b2a6] rounded-full animate-pulse" />
-                Front End Developer
+      <div className="max-w-7xl w-full mx-auto px-6 md:px-10">
+        {/* Asymmetric Editorial Two-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Column — Editorial Typography */}
+          <div className="lg:col-span-7 space-y-8 order-2 lg:order-1">
+            {/* Subtle Availability Indicator */}
+            <div
+              data-hero="meta"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2"
+            >
+              <span className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-display font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-muted-foreground">
+                <span
+                  className="w-2 h-2 bg-accent inline-block flex-shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Open to opportunities &amp; collaborations</span>
               </span>
             </div>
 
+            {/* Name & Title */}
             <div className="space-y-4">
-              <h1 className="hero-fade-up text-5xl sm:text-6xl font-display font-extrabold tracking-tight text-white leading-tight">
-                Ankur Changani
+              <h1 className="font-display font-bold uppercase tracking-[-0.03em] text-foreground leading-[0.95] text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem]">
+                <span className="block overflow-hidden">
+                  <span data-hero="title-line" className="block will-change-transform">
+                    Ankur
+                  </span>
+                </span>
+                <span className="block overflow-hidden">
+                  <span
+                    data-hero="title-line"
+                    className="block will-change-transform"
+                  >
+                    Changani<span className="text-accent">.</span>
+                  </span>
+                </span>
               </h1>
-              <p className="hero-fade-up text-lg text-muted-foreground max-w-xl font-sans leading-relaxed">
-                Hi, I'm Ankur Changani, a dedicated Front-End Developer with
-                expertise in modern front-end technologies and web development.
-                I specialize in creating responsive and user-friendly web
-                interfaces. I bring a detail-oriented mindset and strong
-                problem-solving abilities, eager to contribute to dynamic projects.
+
+              <p
+                data-hero="role"
+                className="flex items-center gap-4 pt-1 text-lg sm:text-xl md:text-2xl font-serif italic text-accent"
+              >
+                <span
+                  className="inline-block w-10 h-[1px] bg-accent flex-shrink-0"
+                  aria-hidden="true"
+                />
+                Front-End Developer
               </p>
             </div>
 
-            {/* Tactical 3D Action Buttons */}
-            <div className="hero-fade-up flex flex-wrap gap-5 pt-2">
-              <a href="#contact">
-                <ThreeDButton variant="primary" size="lg">
-                  Contact Me <ArrowRight className="w-5 h-5 ml-1" />
-                </ThreeDButton>
-              </a>
+            {/* Introduction */}
+            <p
+              data-hero="intro"
+              className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed"
+            >
+              I build responsive web applications and modern digital experiences
+              using React.js, Next.js and TypeScript. I also explore AI
+              automation and voice agent solutions to solve real business
+              problems.
+            </p>
 
+            {/* Primary Actions */}
+            <div
+              data-hero="actions"
+              className="flex flex-wrap items-center gap-3.5 pt-1"
+            >
+              <a href="#projects" className="editorial-btn-primary">
+                <span>View Projects</span>
+                <ArrowDownRight className="w-4 h-4" strokeWidth={2} />
+              </a>
+              <a href="#contact" className="editorial-btn-secondary">
+                Contact Me
+              </a>
               <a
-                href="https://drive.google.com/drive/folders/1PBDGA0lgc-r1K-icuj9V9YCzjrwMcO-U?usp=sharing"
+                href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="editorial-btn-secondary"
               >
-                <ThreeDButton variant="secondary" size="lg">
-                  <Download className="w-5 h-5 mr-1 text-[#20b2a6]" />
-                  Download CV
-                </ThreeDButton>
+                <Download className="w-4 h-4 text-accent" strokeWidth={1.75} />
+                <span>Download Resume</span>
               </a>
             </div>
 
-            {/* Social Connect Options */}
-            <div className="hero-fade-up flex items-center gap-4 pt-1">
-              {[
-                { icon: Github, href: "https://github.com/ankurchangani", label: "GitHub" },
-                {
-                  icon: Linkedin,
-                  href: "https://www.linkedin.com/in/ankur-changani-3aaa38388/",
-                  label: "LinkedIn",
-                },
-              ].map((social, idx) => (
+            {/* Social Links & Focus Strip */}
+            <div className="pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="flex items-center gap-3">
                 <a
-                  key={idx}
-                  href={social.href}
+                  data-hero="socials"
+                  href="https://www.linkedin.com/in/ankur-changani-3aaa38388/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="p-3 rounded-full bg-[#1f2830] border border-[#242b32] text-muted-foreground hover:text-white hover:border-[#20b2a6] hover:shadow-[0_0_15px_rgba(32,178,166,0.3)] transition-all duration-300 active:scale-90"
+                  aria-label="Ankur Changani on LinkedIn"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-border text-xs font-display font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent hover:border-accent transition-colors"
                 >
-                  <social.icon className="w-5 h-5" />
+                  <Linkedin className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>LinkedIn</span>
                 </a>
-              ))}
-            </div>
-          </div>
+                <a
+                  data-hero="socials"
+                  href="https://github.com/ankurchangani"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ankur Changani on GitHub"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 border border-border text-xs font-display font-semibold uppercase tracking-[0.14em] text-muted-foreground hover:text-accent hover:border-accent transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>GitHub</span>
+                </a>
+              </div>
 
-          {/* Right Column - 3D Perspective Card (Profile Picture) */}
-          <div className="lg:col-span-5 flex justify-center items-center">
-            <div className="hero-profile-card w-full max-w-sm">
-              <ThreeDCard tiltMax={10} className="rounded-3xl shadow-2xl">
-                <div className="relative glass p-2 rounded-3xl border border-[#20b2a6]/20 bg-[#141a1f]/80 [transform-style:preserve-3d]">
-                  
-                  {/* Outer glow layer floating slightly in front */}
-                  <div className="absolute inset-0 rounded-3xl border border-white/5 pointer-events-none translate-z-10" />
-
-                  <img
-                    src="/profile-photo.jpg"
-                    alt="Ankur Changani"
-                    className="w-full aspect-[4/5] object-cover rounded-2xl"
-                  />
-
-                  {/* 3D Floating Status Badge */}
-                  <div className="absolute -bottom-4 -right-4 glass border border-[#20b2a6]/40 rounded-2xl px-5 py-3.5 shadow-xl [transform:translateZ(40px)] animate-float">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                      <span className="text-sm font-semibold text-white tracking-wide font-display">
-                        Available for Work
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-              </ThreeDCard>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Dynamic Skills Infinite Marquee */}
-        <div className="mt-24 pt-8 border-t border-border/20">
-          <p className="text-xs uppercase tracking-widest text-[#20b2a6] mb-8 text-center font-display font-semibold">
-            Technologies I work with
-          </p>
-          <div className="relative overflow-hidden w-full">
-            {/* Fade Gradients for edge masking */}
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0f1418] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0f1418] to-transparent z-10 pointer-events-none" />
-            
-            <div className="flex animate-marquee whitespace-nowrap">
-              {[...skills, ...skills, ...skills].map((skill, idx) => (
-                <div key={idx} className="flex-shrink-0 px-10">
-                  <span className="text-xl sm:text-2xl font-display font-bold text-muted-foreground/30 hover:text-[#20b2a6] cursor-default transition-colors duration-300">
-                    {skill}
+              <p
+                data-hero="socials"
+                className="text-[11px] font-display uppercase tracking-[0.14em] text-muted-foreground flex flex-wrap gap-x-2 gap-y-1 sm:justify-end"
+              >
+                {specializations.map((spec, idx) => (
+                  <span key={spec} className="whitespace-nowrap">
+                    {spec}
+                    {idx < specializations.length - 1 ? " ·" : ""}
                   </span>
+                ))}
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column — Editorial Portrait Frame */}
+          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[380px] lg:max-w-[420px]">
+              {/* Architectural offset hairline frame */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute top-3 left-3 -right-3 -bottom-3 border border-accent/45 pointer-events-none"
+              />
+
+              <div
+                data-hero="portrait"
+                className="relative bg-card border border-border p-2.5 overflow-hidden will-change-transform"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden border border-border/70 bg-white">
+                  <img
+                    src="/profile.png"
+                    alt="Portrait of Ankur Changani, Front-End Developer"
+                    width="420"
+                    height="525"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+                  />
                 </div>
-              ))}
+
+                {/* Minimal Editorial Caption Bar */}
+                <div className="pt-3 pb-1 px-1 flex items-center justify-between text-[11px] font-display uppercase tracking-[0.18em] text-muted-foreground">
+                  <span>Surat, India</span>
+                  <span className="text-accent font-semibold">Portfolio</span>
+                </div>
+
+                <div
+                  data-hero="frame-rule"
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-accent origin-left"
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Down Scroll Indicator */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
-        <a
-          href="#about"
-          className="flex flex-col items-center gap-1.5 text-muted-foreground hover:text-[#20b2a6] transition-colors group"
-        >
-          <span className="text-[10px] font-display font-semibold uppercase tracking-widest opacity-80 group-hover:opacity-100 transition-opacity">
-            Scroll
-          </span>
-          <ChevronDown className="w-5 h-5 animate-bounce text-[#20b2a6]" />
-        </a>
       </div>
     </section>
   );

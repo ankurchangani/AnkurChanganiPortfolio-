@@ -1,182 +1,259 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ThreeDButton } from "@/components/ThreeDButton";
-import { ThreeDCard } from "@/components/ThreeDCard";
-import { Code2, Lightbulb, Rocket, Users, X } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, GraduationCap, X } from "lucide-react";
 
-const highlights = [
+gsap.registerPlugin(ScrollTrigger);
+
+const focusAreas = [
   {
-    icon: Code2,
-    title: "Strong Fundamentals",
+    index: "01",
+    title: "Modern Frontend Engineering",
     description:
-      "Solid understanding of HTML, CSS, JavaScript, and modern CSS frameworks.",
+      "Crafting responsive, accessible interfaces with React.js, Next.js, TypeScript, and Tailwind CSS focused on clarity and performance.",
   },
   {
-    icon: Rocket,
-    title: "Fast Learner",
+    index: "02",
+    title: "Healthcare & Finance Platforms",
     description:
-      "Quickly adapting to new tools, technologies, and real-world project requirements.",
+      "Hands-on project experience building a dental clinic management platform and a personal finance application with authentication, Supabase, and Prisma ORM.",
   },
   {
-    icon: Users,
-    title: "Team Friendly",
+    index: "03",
+    title: "Interactive Web Motion",
     description:
-      "Comfortable working with teams, taking feedback, and improving continuously.",
+      "Designing scroll-driven sequences and subtle transitions with GSAP while keeping frame rates smooth and respecting reduced motion.",
   },
   {
-    icon: Lightbulb,
-    title: "Modern Tech",
-    description: "Hands-on React.js and Next.js for building modern UIs.",
+    index: "04",
+    title: "AI Automation & n8n",
+    description:
+      "Exploring practical AI automation tools, n8n workflows, and voice agent concepts to streamline repetitive business operations.",
   },
 ];
 
 export const About = () => {
-  const [open, setOpen] = useState(false);
+  const [educationOpen, setEducationOpen] = useState(false);
+  const sectionRef = useRef(null);
+  const modalRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        "[data-about='reveal']",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 78%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        "[data-about='card']",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "[data-about='grid']",
+            start: "top 82%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setEducationOpen(false);
+    };
+    if (educationOpen) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", onKeyDown);
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      if (modalRef.current && !prefersReduced) {
+        gsap.fromTo(
+          modalRef.current,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }
+        );
+      }
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [educationOpen]);
 
   return (
-    <section id="about" className="py-28 bg-[#0f1418] relative overflow-hidden">
-      {/* Background glow effects */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#f5a623]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-16 items-center">
-          
-          {/* Left Column - Self Intro */}
-          <div className="lg:col-span-6 space-y-8">
-            <span className="text-[#20b2a6] font-display text-sm font-bold tracking-wider uppercase">
-              About Me
+    <section
+      id="about"
+      ref={sectionRef}
+      className="py-24 md:py-32 bg-cream/60 dark:bg-card/40 border-b border-border"
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-5 space-y-6">
+            <span data-about="reveal" className="editorial-kicker">
+              About
             </span>
 
-            <h2 className="text-4xl md:text-5xl font-display font-extrabold leading-tight text-white">
-              Hi, I’m Ankur Changani,
-              <span className="font-serif italic font-normal text-muted-foreground block mt-1">
-                {" "}
-                a Front-End Developer.
+            <h2
+              data-about="reveal"
+              className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.08] text-foreground"
+            >
+              Building thoughtful interfaces{" "}
+              <span className="font-serif italic font-normal text-accent">
+                with modern web tech.
               </span>
             </h2>
 
-            <div className="space-y-4 text-muted-foreground font-sans leading-relaxed">
-              <p>
-                I am a passionate Front-End Developer skilled in modern front-end
-                technologies and web development. I focus on creating
-                responsive, user-friendly, and visually appealing interfaces.
-              </p>
-              <p>
-                I enjoy working on dynamic projects and experimenting with new
-                technologies. I work with HTML, CSS, CSS frameworks,
-                JavaScript, React.js, and Next.js while continuously improving
-                my skills.
-              </p>
-            </div>
+            <p
+              data-about="reveal"
+              className="text-base text-muted-foreground leading-relaxed"
+            >
+              Front-End Developer working with React.js, Next.js, TypeScript and
+              Tailwind CSS to build responsive web applications. Project
+              experience includes a dental clinic management platform, a
+              personal finance application and a GSAP-animated website, covering
+              authentication, database integration with Supabase and Prisma ORM,
+              and deployment. Also skilled in AI automation tools, including
+              n8n.
+            </p>
 
-            <div className="pt-2">
-              <ThreeDButton variant="primary" size="md" onClick={() => setOpen(true)}>
-                View Education
-              </ThreeDButton>
+            <p
+              data-about="reveal"
+              className="text-sm text-muted-foreground leading-relaxed"
+            >
+              I care deeply about maintainable component architecture, readable
+              typography, and practical user experiences across desktop, tablet,
+              and mobile devices.
+            </p>
+
+            <div data-about="reveal" className="pt-2">
+              <button
+                type="button"
+                onClick={() => setEducationOpen(true)}
+                className="editorial-btn-secondary"
+              >
+                <GraduationCap className="w-4 h-4 text-accent" strokeWidth={1.75} />
+                <span>View Education</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </button>
             </div>
           </div>
 
-          {/* Right Column - Highlights Grid */}
-          <div className="lg:col-span-6 grid sm:grid-cols-2 gap-6">
-            {highlights.map((item, idx) => (
-              <ThreeDCard key={idx} tiltMax={12}>
-                <div className="p-6 h-full rounded-2xl bg-[#141a1f] border border-border/60 hover:border-[#20b2a6]/40 transition-all duration-300 [transform-style:preserve-3d] flex flex-col justify-between">
-                  <div>
-                    {/* Floating Icon Base */}
-                    <div className="w-12 h-12 rounded-xl bg-[#20b2a6]/10 flex items-center justify-center mb-5 [transform:translateZ(20px)]">
-                      <item.icon className="w-6 h-6 text-[#20b2a6]" />
-                    </div>
-                    
-                    <h3 className="text-lg font-display font-bold text-white mb-2.5 [transform:translateZ(30px)]">
-                      {item.title}
-                    </h3>
-                    
-                    <p className="text-sm text-muted-foreground leading-relaxed [transform:translateZ(10px)]">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </ThreeDCard>
+          {/* Right Column — Numbered Editorial Focus List */}
+          <div
+            data-about="grid"
+            className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-border"
+          >
+            {focusAreas.map((item) => (
+              <article
+                key={item.index}
+                data-about="card"
+                className="p-7 md:p-8 bg-background border-r border-b border-border hover:bg-card transition-colors duration-250 group"
+              >
+                <span className="font-display text-xs font-semibold tracking-[0.2em] text-accent">
+                  {item.index}
+                </span>
+                <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </article>
             ))}
           </div>
-
         </div>
       </div>
 
-      {/* Tactile Animated Modal for Education */}
-      <AnimatePresence>
-        {open && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-            
-            {/* Dark blur backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
-              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-            />
+      {/* Education Modal */}
+      {educationOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="education-modal-title"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={() => setEducationOpen(false)}
+            className="absolute inset-0 bg-black/65 backdrop-blur-xs"
+            aria-hidden="true"
+          />
 
-            {/* Modal Body */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 30 }}
-              transition={{ type: "spring", duration: 0.5 }}
-              className="relative w-full max-w-lg rounded-3xl bg-[#141a1f] border border-[#20b2a6]/20 p-8 shadow-2xl z-10"
-            >
-              <div className="flex items-center justify-between mb-8">
-                <h3 className="text-2xl font-display font-extrabold text-white">
+          <div
+            ref={modalRef}
+            className="relative z-10 w-full max-w-lg bg-card border border-border p-8"
+          >
+            <div className="flex items-start justify-between pb-6 border-b border-border">
+              <div>
+                <span className="editorial-kicker">Background</span>
+                <h3
+                  id="education-modal-title"
+                  className="mt-2 font-display text-2xl font-bold text-foreground"
+                >
                   Education
                 </h3>
-                
-                {/* Tactile Close Button */}
-                <button
-                  onClick={() => setOpen(false)}
-                  className="p-2.5 rounded-xl bg-[#1f2830] border border-border/80 hover:border-[#20b2a6] hover:text-[#20b2a6] text-muted-foreground transition-all duration-300 cursor-pointer"
-                  aria-label="Close modal"
-                >
-                  <X className="w-5 h-5" />
-                </button>
               </div>
 
-              {/* Education Timelines */}
-              <div className="space-y-6">
-                
-                <div className="relative group overflow-visible">
-                  <div className="absolute inset-0 w-full h-full rounded-2xl bg-[#0f1418] translate-y-1 translate-x-0.5" />
-                  <div className="relative p-5 rounded-2xl bg-[#1f2830] border border-border/60 -translate-y-1 group-hover:-translate-y-1.5 transition-all duration-300">
-                    <p className="font-display font-bold text-white text-base">
-                      Diploma in Computer Engineering
-                    </p>
-                    <p className="text-sm text-[#20b2a6] mt-0.5">
-                      Swarrnim Startup and Innovations University
-                    </p>
-                    <div className="inline-block px-3 py-1 mt-3 text-xs font-semibold rounded-full bg-[#f5a623]/10 text-[#f5a623] border border-[#f5a623]/20">
-                      Recently Completed
-                    </div>
-                  </div>
-                </div>
+              <button
+                type="button"
+                onClick={() => setEducationOpen(false)}
+                aria-label="Close education modal"
+                className="inline-flex items-center justify-center w-9 h-9 border border-border text-muted-foreground hover:text-accent hover:border-accent transition-colors"
+              >
+                <X className="w-4 h-4" strokeWidth={1.75} />
+              </button>
+            </div>
 
-                <div className="relative group overflow-visible">
-                  <div className="absolute inset-0 w-full h-full rounded-2xl bg-[#0f1418] translate-y-1 translate-x-0.5" />
-                  <div className="relative p-5 rounded-2xl bg-[#1f2830] border border-border/60 -translate-y-1 group-hover:-translate-y-1.5 transition-all duration-300">
-                    <p className="font-display font-bold text-white text-base">
-                      10th SSC – Passed
-                    </p>
-                    <p className="text-sm text-[#20b2a6] mt-0.5">
-                      Ramdev Vidyabhavan
-                    </p>
-                  </div>
-                </div>
-
+            <div className="divide-y divide-border mt-2">
+              <div className="py-5">
+                <p className="font-display text-base font-bold text-foreground">
+                  Diploma in Computer Engineering
+                </p>
+                <p className="text-sm text-accent mt-1">
+                  Swarrnim Startup and Innovations University
+                </p>
+                <p className="mt-2 inline-block px-2.5 py-1 border border-border bg-secondary text-[11px] font-display uppercase tracking-[0.14em] text-muted-foreground">
+                  Recently Completed
+                </p>
               </div>
 
-            </motion.div>
+              <div className="py-5">
+                <p className="font-display text-base font-bold text-foreground">
+                  10th SSC — Passed
+                </p>
+                <p className="text-sm text-accent mt-1">Ramdev Vidyabhavan</p>
+              </div>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </section>
   );
 };

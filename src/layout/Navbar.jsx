@@ -1,151 +1,307 @@
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ThreeDButton } from "@/components/ThreeDButton";
+import React, { useEffect, useState, useRef } from "react";
+import gsap from "gsap";
+import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
+  { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
 ];
-
-const Path = (props) => (
-  <motion.path
-    fill="transparent"
-    strokeWidth="3"
-    stroke="#20b2a6"
-    strokeLinecap="round"
-    {...props}
-  />
-);
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(() =>
+    typeof window !== "undefined" ? window.scrollY > 40 : false
+  );
+  const [activeSection, setActiveSection] = useState("home");
+
+  const navRef = useRef(null);
+  const shortBrandRef = useRef(null);
+  const fullBrandRef = useRef(null);
+  const mobileDrawerRef = useRef(null);
+  const isScrolledRef = useRef(isScrolled);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const ctx = gsap.context(() => {
+      if (!prefersReduced) {
+        gsap.fromTo(
+          navRef.current,
+          { y: -24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }
+        );
+      }
+    }, navRef);
+
+    // Initialize brand display state
+    if (shortBrandRef.current && fullBrandRef.current) {
+      if (window.scrollY > 40) {
+        gsap.set(shortBrandRef.current, {
+          y: -8,
+          opacity: 0,
+          pointerEvents: "none",
+        });
+        gsap.set(fullBrandRef.current, {
+          y: 0,
+          opacity: 1,
+          pointerEvents: "auto",
+        });
+      } else {
+        gsap.set(shortBrandRef.current, {
+          y: 0,
+          opacity: 1,
+          pointerEvents: "auto",
+        });
+        gsap.set(fullBrandRef.current, {
+          y: 8,
+          opacity: 0,
+          pointerEvents: "none",
+        });
+      }
+    }
+
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const scrolled = window.scrollY > 40;
+        if (scrolled !== isScrolledRef.current) {
+          isScrolledRef.current = scrolled;
+          setIsScrolled(scrolled);
+
+          const duration = prefersReduced ? 0.01 : 0.3;
+          const yOffset = prefersReduced ? 0 : 8;
+
+          if (shortBrandRef.current && fullBrandRef.current) {
+            gsap.killTweensOf([shortBrandRef.current, fullBrandRef.current]);
+            if (scrolled) {
+              gsap.to(shortBrandRef.current, {
+                y: -yOffset,
+                opacity: 0,
+                duration: duration * 0.7,
+                ease: "power2.in",
+                onComplete: () => {
+                  if (shortBrandRef.current) {
+                    shortBrandRef.current.style.pointerEvents = "none";
+                  }
+                },
+              });
+              gsap.fromTo(
+                fullBrandRef.current,
+                { y: yOffset, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration,
+                  delay: duration * 0.15,
+                  ease: "power2.out",
+                  onStart: () => {
+                    if (fullBrandRef.current) {
+                      fullBrandRef.current.style.pointerEvents = "auto";
+                    }
+                  },
+                }
+              );
+            } else {
+              gsap.to(fullBrandRef.current, {
+                y: yOffset,
+                opacity: 0,
+                duration: duration * 0.7,
+                ease: "power2.in",
+                onComplete: () => {
+                  if (fullBrandRef.current) {
+                    fullBrandRef.current.style.pointerEvents = "none";
+                  }
+                },
+              });
+              gsap.fromTo(
+                shortBrandRef.current,
+                { y: -yOffset, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration,
+                  delay: duration * 0.15,
+                  ease: "power2.out",
+                  onStart: () => {
+                    if (shortBrandRef.current) {
+                      shortBrandRef.current.style.pointerEvents = "auto";
+                    }
+                  },
+                }
+              );
+            }
+          }
+        }
+
+        // Update active section indicator
+        const scrollPos = window.scrollY + 140;
+        let current = "home";
+        for (const link of navLinks) {
+          const id = link.href.slice(1);
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) {
+            current = id;
+          }
+        }
+        setActiveSection(current);
+      });
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    const shortEl = shortBrandRef.current;
+    const fullEl = fullBrandRef.current;
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      gsap.killTweensOf([shortEl, fullEl]);
+      ctx.revert();
+    };
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (isMobileMenuOpen && mobileDrawerRef.current && !prefersReduced) {
+      gsap.fromTo(
+        mobileDrawerRef.current.querySelectorAll("a"),
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.3, stagger: 0.05, ease: "power2.out" }
+      );
+    }
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 transition-all duration-500 ${
-        isScrolled ? "glass-strong py-2.5 shadow-xl" : "bg-transparent py-5"
-      } z-50`}
+      ref={navRef}
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b ${
+        isScrolled
+          ? "bg-background/95 backdrop-blur-md border-border"
+          : "bg-background/80 border-transparent"
+      }`}
     >
-      <nav className="container mx-auto px-6 flex items-center justify-between">
+      <nav
+        aria-label="Primary navigation"
+        className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between"
+      >
+        {/* Brand Monogram / Name */}
         <a
-          href="#"
-          className="text-2xl font-display font-extrabold tracking-tight hover:text-primary transition-colors flex items-center gap-1 text-white"
+          href="#home"
+          className="relative flex items-center h-9 font-display font-bold tracking-tight text-foreground hover:text-accent transition-colors select-none"
+          aria-label="Ankur Changani Home"
         >
-          AC<span className="text-[#20b2a6]">.</span>
+          <span
+            ref={shortBrandRef}
+            className="text-xl tracking-[0.06em] uppercase whitespace-nowrap"
+          >
+            AC<span className="text-accent">.</span>
+          </span>
+          <span
+            ref={fullBrandRef}
+            className="absolute left-0 text-lg tracking-tight whitespace-nowrap opacity-0 pointer-events-none"
+          >
+            Ankur Changani<span className="text-accent">.</span>
+          </span>
         </a>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1">
-          <div className="glass rounded-full px-2 py-1 flex items-center gap-1 border border-border/40">
-            {navLinks.map((link, index) => (
+        {/* Desktop Links */}
+        <ul className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`relative py-2 text-xs font-display font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
+                    isActive
+                      ? "text-accent"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    className={`absolute left-0 right-0 bottom-0 h-[1px] bg-accent transition-transform duration-200 origin-left ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Desktop Right Controls */}
+        <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href="#contact"
+            className="px-4 py-2.5 border border-foreground bg-foreground text-background hover:bg-accent hover:border-accent hover:text-accent-foreground font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-200"
+          >
+            Contact
+          </a>
+        </div>
+
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            className="inline-flex items-center justify-center w-10 h-10 border border-border bg-transparent text-foreground hover:border-accent hover:text-accent transition-colors"
+          >
+            {isMobileMenuOpen ? (
+              <X className="w-4 h-4" strokeWidth={1.75} />
+            ) : (
+              <Menu className="w-4 h-4" strokeWidth={1.75} />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation Drawer */}
+      {isMobileMenuOpen && (
+        <div
+          ref={mobileDrawerRef}
+          className="md:hidden border-t border-border bg-background"
+        >
+          <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col">
+            {navLinks.map((link, idx) => (
               <a
+                key={link.href}
                 href={link.href}
-                key={index}
-                className="px-5 py-2 text-sm font-medium text-muted-foreground hover:text-white rounded-full hover:bg-surface/50 transition-all duration-300"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between py-4 border-b border-border text-sm font-display font-semibold uppercase tracking-[0.16em] text-foreground hover:text-accent transition-colors"
               >
-                {link.label}
+                <span>{link.label}</span>
+                <span className="text-xs text-muted-foreground">
+                  0{idx + 1}
+                </span>
               </a>
             ))}
           </div>
         </div>
-
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <a href="#contact">
-            <ThreeDButton variant="primary" size="sm">
-              Contact Me
-            </ThreeDButton>
-          </a>
-        </div>
-
-        {/* Mobile Menu Button (Tactile Hamburger) */}
-        <button
-          className="md:hidden z-50 p-2.5 text-[#20b2a6] relative flex items-center justify-center w-10 h-10 rounded-xl bg-[#1f2830] border border-[#242b32] active:scale-95 transition-all shadow-md cursor-pointer"
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-        >
-          <svg width="18" height="18" viewBox="0 0 23 23">
-            <Path
-              variants={{
-                closed: { d: "M 2 2.5 L 20 2.5" },
-                open: { d: "M 3 16.5 L 17 2.5" },
-              }}
-              animate={isMobileMenuOpen ? "open" : "closed"}
-              transition={{ duration: 0.3 }}
-            />
-            <Path
-              d="M 2 9.423 L 20 9.423"
-              variants={{
-                closed: { opacity: 1 },
-                open: { opacity: 0 },
-              }}
-              animate={isMobileMenuOpen ? "open" : "closed"}
-              transition={{ duration: 0.2 }}
-            />
-            <Path
-              variants={{
-                closed: { d: "M 2 16.346 L 20 16.346" },
-                open: { d: "M 3 2.5 L 17 16.346" },
-              }}
-              animate={isMobileMenuOpen ? "open" : "closed"}
-              transition={{ duration: 0.3 }}
-            />
-          </svg>
-        </button>
-      </nav>
-
-      {/* Mobile Menu Container */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden glass-strong border-b border-border/40 overflow-hidden"
-          >
-            <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ delay: index * 0.08, ease: "easeOut" }}
-                  href={link.href}
-                  key={index}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-lg font-semibold text-muted-foreground hover:text-white py-2.5 border-b border-border/20 transition-colors"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 15 }}
-                transition={{ delay: navLinks.length * 0.08, ease: "easeOut" }}
-                className="pt-2"
-              >
-                <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-                  <ThreeDButton variant="primary" className="w-full">
-                    Contact Me
-                  </ThreeDButton>
-                </a>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      )}
     </header>
   );
 };

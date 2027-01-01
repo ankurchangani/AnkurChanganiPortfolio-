@@ -1,179 +1,239 @@
-import React from "react";
-import { ArrowUpRight, Github } from "lucide-react";
-import { ThreeDButton } from "@/components/ThreeDButton";
-import { ThreeDCard } from "@/components/ThreeDCard";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
   {
-    title: "Admin panel",
-    description:
-      "An ECommerce admin panel with jQuery and css Bootstrap, featuring user management, sales reporting, and interactive data analytics.",
-    tags: ["Html", "Css", "Jquery"],
-    link: "https://dashboard-panel-admin.netlify.app/",
-    github: "https://github.com/ankurchangani/Adminpanel",
+    index: "01",
+    name: "DentWise",
+    subtitle: "AI-Powered Dental Clinic Management System",
+    category: "Healthcare Technology",
+    technologies: [
+      "Next.js 16",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma ORM",
+      "Supabase",
+      "Gemini AI",
+    ],
+    description: [
+      "Developed a responsive dental clinic management platform with modules for patients, appointments, billing, prescriptions and clinic administration.",
+      "Implemented authentication and role-based access control.",
+      "Designed interactive dashboards for managing patient information and clinic operations.",
+      "Integrated database operations with Supabase and Prisma ORM, and developed APIs.",
+      "Integrated Gemini AI chat assistance for clinic-related queries and deployed the application on Vercel.",
+    ],
+    liveDemo: "https://dental-clinic-erp-six.vercel.app/",
   },
   {
-    title: "Music School",
-    description:
-      "Responsive Music School website using Next.js and Tailwind CSS. Features dynamic schedule routes and customized visual grids.",
-    tags: ["Next.js", "Tailwind Css"],
-    link: "https://music-school-web-ten.vercel.app/",
-    github: "https://github.com/ankurchangani/Music-School-web",
+    index: "02",
+    name: "Finovexa",
+    subtitle: "Personal Finance Management Platform",
+    category: "Finance Technology",
+    technologies: [
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Supabase",
+      "Prisma ORM",
+    ],
+    description: [
+      "Developed responsive financial management interfaces using Next.js with server-side rendering (SSR).",
+      "Integrated Supabase authentication and database.",
+      "Used Prisma ORM for structured, type-safe database queries and a maintainable architecture.",
+    ],
+    liveDemo: "https://finance-web-sigma.vercel.app/",
   },
   {
-    title: "Ai Finance Platform",
-    description:
-      "Finance tracker and planning website using Next.js, Supabase, Gemini AI, Prisma, and customized Tailwind styling.",
-    tags: ["Next.js", "Supabase", "Gemini AI", "Prisma", "Shadcn ui"],
-    link: "https://finance-web-sigma.vercel.app/",
-    github: "https://github.com/ankurchangani/Finance-web.git",
-  },
-  {
-    title: "Movie Management Admin Panel",
-    description:
-      "Admin control panel dashboard to upload, modify, and monitor movies using React, state managers, and Firebase backend database.",
-    tags: ["React", "Firebase"],
-    link: "https://cleancoreadmin.netlify.app/",
-    github: "https://github.com/ankurchangani/Movie_Management_ReactJs",
-  },
-  {
-    title: "Movie Management User Panel",
-    description:
-      "Public user panel website to browse movies with custom filters, user authentication, and real-time subscription details.",
-    tags: ["React", "Firebase"],
-    link: "https://cinemoviefix.netlify.app/",
-    github: "https://github.com/ankurchangani/Movie_Management_ReactJs",
-  },
-  {
-    title: "Blog App",
-    description:
-      "Fullstack Recipe and Blog App built with React, Redux Toolkit, Cloudinary image upload hosting, and Firebase realtime features.",
-    tags: ["React", "Firebase", "Tailwind Css", "Redux", "Cloudinary"],
-    link: "https://blog-app-reactjs-jwcq.vercel.app/",
-    github: "https://github.com/ankurchangani/blog-app-reactjs",
+    index: "03",
+    name: "K72",
+    subtitle: "Interactive Animated Website",
+    category: "Creative Web Development",
+    technologies: [
+      "React.js",
+      "JavaScript",
+      "Vite",
+      "GSAP",
+      "Tailwind CSS",
+    ],
+    description: [
+      "Built a responsive website with smooth scroll-driven animations using React.js and GSAP.",
+      "Created custom animation sequences, scroll-triggered effects and fluid visual transitions.",
+    ],
+    liveDemo: "https://website-k72.netlify.app/",
   },
 ];
 
 export const Projects = () => {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        "[data-projects='header']",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        "[data-project-card]",
+        { y: 32, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: "[data-projects='grid']",
+            start: "top 82%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="projects" className="py-28 relative bg-[#0f1418] overflow-hidden">
-      {/* Background Glow Orbs */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-80 h-80 bg-[#f5a623]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center mx-auto max-w-3xl mb-20">
-          <span className="text-[#20b2a6] font-display text-sm font-bold tracking-wider uppercase">
-            Featured Work
-          </span>
-
-          <h2 className="text-4xl md:text-5xl font-display font-extrabold mt-4 mb-6 text-white">
-            Projects that
-            <span className="font-serif italic font-normal text-muted-foreground">
-              {" "}make an impact.
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="py-24 md:py-32 bg-cream/60 dark:bg-card/40 border-b border-border"
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
+        {/* Section Heading */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
+          <div className="space-y-4 max-w-2xl">
+            <span data-projects="header" className="editorial-kicker">
+              Selected Projects
             </span>
-          </h2>
+            <h2
+              data-projects="header"
+              className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.08] text-foreground"
+            >
+              Three builds across{" "}
+              <span className="font-serif italic font-normal text-accent">
+                healthcare, finance &amp; motion.
+              </span>
+            </h2>
+          </div>
 
-          <p className="text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            A selection of my recent work, from complex web dashboards to
-            interactive tools that solve real-world problems.
+          <p
+            data-projects="header"
+            className="text-sm text-muted-foreground max-w-sm leading-relaxed"
+          >
+            Production web applications showcasing responsive UI architecture,
+            authentication, database integration, and GSAP choreography.
           </p>
         </div>
 
-        {/* Typographic Projects Grid (No Images) */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, idx) => (
-            <div key={idx} className="h-full">
-              <ThreeDCard tiltMax={10}>
-                <div className="relative h-full rounded-2xl bg-[#141a1f]/90 border border-border/80 hover:border-[#20b2a6]/40 p-6 flex flex-col justify-between transition-all duration-300 [transform-style:preserve-3d] shadow-xl overflow-hidden group">
-                  
-                  {/* Decorative Geometric Grid Layer */}
-                  <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none" />
-                  
-                  {/* Terminal Header */}
-                  <div className="flex items-center justify-between border-b border-border/40 pb-4 mb-5 [transform:translateZ(20px)]">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-red-500/80" />
-                      <span className="w-2 h-2 rounded-full bg-yellow-500/80" />
-                      <span className="w-2 h-2 rounded-full bg-[#20b2a6]/80 animate-pulse" />
-                    </div>
-                    <span className="text-[10px] font-display font-bold text-[#20b2a6]/60 uppercase tracking-widest">
-                      // PRJ_0{idx + 1}
+        {/* Clean Typographic Editorial Project Grid (No Screenshots) */}
+        <div
+          data-projects="grid"
+          className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-border"
+        >
+          {projects.map((project) => (
+            <article
+              key={project.name}
+              data-project-card
+              className="relative p-8 md:p-9 bg-background border-r border-b border-border hover:bg-card transition-colors duration-250 flex flex-col justify-between gap-8 group"
+            >
+              {/* Subtle top terracotta accent bar on hover */}
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-0 right-0 h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+              />
+
+              <div className="space-y-6">
+                {/* Index & Category */}
+                <div className="flex items-start justify-between gap-4 pb-5 border-b border-border">
+                  <div className="space-y-1">
+                    <span className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-accent block">
+                      {project.category}
+                    </span>
+                    <span className="text-xs font-display tracking-[0.14em] text-muted-foreground block">
+                      Project {project.index} / 03
                     </span>
                   </div>
 
-                  {/* Project Info */}
-                  <div className="space-y-4 [transform:translateZ(30px)] flex-grow">
-                    <h3 className="text-xl font-display font-extrabold text-white group-hover:text-[#20b2a6] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {project.description}
-                    </p>
-
-                    {/* Tech Badges */}
-                    <div className="flex flex-wrap gap-2 pt-2 pb-4">
-                      {project.tags.map((tag, tagIdx) => (
-                        <span
-                          key={tagIdx}
-                          className="px-3 py-1 rounded-lg bg-[#1f2830] border border-border/50 text-xs font-semibold text-muted-foreground hover:border-[#20b2a6]/50 hover:text-white transition-all duration-300"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Links as dual physical 3D Buttons */}
-                  <div className="flex items-center gap-4.5 pt-4 border-t border-border/30 [transform:translateZ(45px)]">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1"
-                    >
-                      <ThreeDButton variant="primary" size="sm" className="w-full">
-                        Live Link
-                        <ArrowUpRight className="w-4 h-4" />
-                      </ThreeDButton>
-                    </a>
-
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1"
-                    >
-                      <ThreeDButton variant="secondary" size="sm" className="w-full">
-                        GitHub
-                        <Github className="w-4 h-4 text-[#20b2a6]" />
-                      </ThreeDButton>
-                    </a>
-                  </div>
-
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-3xl font-bold leading-none text-border group-hover:text-accent/70 transition-colors"
+                  >
+                    {project.index}
+                  </span>
                 </div>
-              </ThreeDCard>
-            </div>
+
+                {/* Title & Subtitle */}
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground group-hover:text-accent transition-colors">
+                    {project.name}
+                  </h3>
+                  <p className="mt-1.5 font-serif italic text-base text-muted-foreground">
+                    {project.subtitle}
+                  </p>
+                </div>
+
+                {/* Description Bullet Points */}
+                <ul className="space-y-2.5 text-sm text-muted-foreground leading-relaxed">
+                  {project.description.map((point, pIdx) => (
+                    <li key={pIdx} className="flex items-start gap-3">
+                      <span
+                        className="w-1.5 h-1.5 bg-accent mt-2 flex-shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Bottom Technologies & Live Demo Action */}
+              <div className="space-y-6 pt-6 border-t border-border">
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map((tech) => (
+                    <span key={tech} className="editorial-badge">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={project.liveDemo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-btn-primary w-full"
+                >
+                  <span>Live Demo</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+                </a>
+              </div>
+            </article>
           ))}
         </div>
-
-        {/* More Projects Button */}
-        <div className="text-center mt-20">
-          <a
-            href="https://github.com/ankurchangani"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block"
-          >
-            <ThreeDButton variant="highlight" size="lg">
-              More Projects on GitHub
-              <ArrowUpRight className="w-5 h-5 ml-1" />
-            </ThreeDButton>
-          </a>
-        </div>
-
       </div>
     </section>
   );
